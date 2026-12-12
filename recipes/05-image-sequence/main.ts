@@ -36,7 +36,7 @@ let loaded: Promise<void> | undefined;
 function loadAll(): Promise<void> {
   loaded ??= (async () => {
     frames[0] = await loadFrame(0);
-    draw(0, true);
+    draw(current, true);
     for (let i = 1; i < FRAME_COUNT; i++) {
       frames[i] = await loadFrame(i);
       if (i % 6 === 0) await new Promise((r) => setTimeout(r, 0));
@@ -90,8 +90,6 @@ mm.add(
     reduce: '(prefers-reduced-motion: reduce)',
   },
   (mq) => {
-    void loadAll();
-
     // Reduced motion: one static frame, no pin, no scrub.
     if (mq.conditions?.reduce) {
       current = STATIC_FRAME;
@@ -100,6 +98,7 @@ mm.add(
     }
 
     current = 0;
+    void loadAll();
     const playhead = { frame: 0 };
     gsap.to(playhead, {
       frame: FRAME_COUNT - 1,

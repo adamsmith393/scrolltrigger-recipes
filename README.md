@@ -21,5 +21,6 @@ npm run check    # tsc + build + README heading check
 | 03 | [text-wipe](recipes/03-text-wipe) | Multi-line heading wipes muted to full colour on scroll |
 | 04 | [horizontal-scroll](recipes/04-horizontal-scroll) | Pinned section scrolls panels sideways, with containerAnimation triggers inside |
 | 05 | [image-sequence](recipes/05-image-sequence) | Pinned canvas scrubs a frame sequence (product turn) |
+| 06 | [parallax-layers](recipes/06-parallax-layers) | Five transform-only depth layers at different scrub speeds |
 
 Every recipe runs inside `gsap.matchMedia()`, is revert-safe, and has a `prefers-reduced-motion` branch.

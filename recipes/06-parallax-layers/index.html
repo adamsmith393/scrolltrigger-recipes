@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>06 Parallax layers · ScrollTrigger recipes</title>
+  <link rel="stylesheet" href="../../shared/base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <span><span class="num">06</span>Parallax layers</span>
+    <a href="../../index.html">&larr; Index</a>
+  </header>
+  <p class="caption"><strong>Watch:</strong> five layers slide at different speeds as the scene crosses the screen. The sun barely moves, the near hills move most, and the heading sits in between.</p>
+  <div class="runway">Scroll</div>
+
+  <section class="scene" aria-label="Layered landscape">
+    <div class="layer layer--sun" data-depth="0.15"><div class="sun"></div></div>
+    <div class="layer layer--far" data-depth="0.3">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400V220l120-60 150 80 170-130 190 120 160-90 190 110 150-100 210 120v130z" /></svg>
+    </div>
+    <div class="layer layer--type" data-depth="0.5"><h2>Depth is just<br />different speeds.</h2></div>
+    <div class="layer layer--mid" data-depth="0.75">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400V180q180-120 380-40t380 20 340-80 340 60v260z" /></svg>
+    </div>
+    <div class="layer layer--near" data-depth="1">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400V240q200-100 420-30t430 10 590-90v270z" /></svg>
+    </div>
+  </section>
+
+  <div class="runway">The page carries on</div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
