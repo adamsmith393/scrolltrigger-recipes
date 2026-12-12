@@ -1,5 +1,23 @@
 # scrolltrigger-recipes
 
-ScrollTrigger patterns agencies actually ship, each with a live demo, a reduced-motion fallback and a measured frame budget.
+ScrollTrigger patterns agencies actually ship. Each recipe is a small, self-contained page you can read in 30 seconds, with a reduced-motion fallback and a measured frame budget.
 
-Work in progress.
+Stack: Vite (multi-page), TypeScript strict, `gsap` (ScrollTrigger). No UI framework.
+
+## Run it
+
+```sh
+npm i
+npm run dev      # http://localhost:5191
+npm run check    # tsc + build + README heading check
+```
+
+## Recipes
+
+| # | Recipe | What it shows |
+|---|--------|---------------|
+| 01 | [pinned-story](recipes/01-pinned-story) | Section pins while text steps scrub through, then unpins |
+| 02 | [clip-reveal](recipes/02-clip-reveal) | Blocks revealed by clip-path inset on enter (toggleActions) |
+| 03 | [text-wipe](recipes/03-text-wipe) | Multi-line heading wipes muted to full colour on scroll |
+
+Every recipe runs inside `gsap.matchMedia()`, is revert-safe, and has a `prefers-reduced-motion` branch.
