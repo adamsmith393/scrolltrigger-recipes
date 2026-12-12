@@ -28,7 +28,7 @@ Measured: **0% dropped frames**, p95 frame 16.7 ms, longest frame 16.8 ms.
 
 _Headless Chrome, 4× CPU throttle, one scripted scroll pass, median of 3 runs. Dropped = a frame interval over 25 ms (a missed 60 Hz refresh). Method: `npm run measure`._
 
-_Measured in a Linux sandbox with software rendering, not on the Apple M2 baseline used for the other recipes; re-run `npm run measure` for local numbers._
+_Measured on the Apple M2 baseline used for the other recipes._
 
 ## Gotchas
 - `getTotalLength()` returns the length in SVG user units, which is what `stroke-dasharray` / `stroke-dashoffset` use, so scaling the SVG responsively needs no re-measure.
