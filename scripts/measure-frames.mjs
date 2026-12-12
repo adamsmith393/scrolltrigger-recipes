@@ -27,10 +27,8 @@ const CHROME_CANDIDATES = {
   ],
 };
 
-const findChrome = () => {
-  const found = (CHROME_CANDIDATES[process.platform] ?? []).find((path) => existsSync(path));
-  return found ?? process.env.CHROME_PATH;
-};
+const findChrome = () =>
+  process.env.CHROME_PATH ?? (CHROME_CANDIDATES[process.platform] ?? []).find((path) => existsSync(path));
 
 const executablePath = findChrome();
 if (!executablePath) {
