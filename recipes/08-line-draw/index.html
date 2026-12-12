@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>08 Line draw · ScrollTrigger recipes</title>
+  <link rel="stylesheet" href="../../shared/base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <span><span class="num">08</span>Line draw</span>
+    <a href="../../index.html">&larr; Index</a>
+  </header>
+  <p class="caption"><strong>Watch:</strong> the ridge draws itself in step with your scroll. Scroll back up and it un-draws.</p>
+  <div class="runway">Scroll</div>
+
+  <main class="stage">
+    <svg class="drawing" viewBox="0 0 1200 600" role="img" aria-label="Mountain ridge line drawing">
+      <path
+        class="draw"
+        d="M40 500 L280 180 L430 330 L640 90 L860 320 L1040 210 L1160 500"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </main>
+
+  <div class="runway">The end</div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

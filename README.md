@@ -27,6 +27,7 @@ npm run check    # tsc + build + README heading check
 | 05 | [image-sequence](recipes/05-image-sequence) | Pinned canvas scrubs a frame sequence (product turn) | 0% dropped |
 | 06 | [parallax-layers](recipes/06-parallax-layers) | Five transform-only depth layers at different scrub speeds | 0% dropped |
 | 07 | [batch-reveal](recipes/07-batch-reveal) | Card grid revealed in staggered batches (interval, batchMax, replay) | 0% dropped |
+| 08 | [line-draw](recipes/08-line-draw) | SVG path draws itself on scroll (stroke-dasharray + stroke-dashoffset, scrubbed), no paid plugins | 0% dropped |
 
 Every recipe runs inside `gsap.matchMedia()`, is revert-safe, and has a `prefers-reduced-motion` branch.
 

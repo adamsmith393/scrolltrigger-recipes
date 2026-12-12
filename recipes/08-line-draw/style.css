@@ -1,0 +1,2 @@
+.stage { min-height: 100vh; display: grid; place-items: center; padding: var(--space); }
+.drawing { width: min(92vw, 64rem); height: auto; color: var(--accent); overflow: visible; }
