@@ -1,0 +1,8 @@
+.wipe { padding: 20vh var(--space); }
+.wipe__heading { margin: 0; font-size: min(9vw, 8rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 700; }
+
+/* One block per line. nowrap + vw sizing means the lines never re-wrap. */
+.line { display: block; position: relative; white-space: nowrap; }
+.base { color: var(--muted); }
+/* The overlay sits exactly on top of the base text. Default state is fully shown. */
+.fill { position: absolute; inset: 0; color: var(--ink); will-change: clip-path; }
