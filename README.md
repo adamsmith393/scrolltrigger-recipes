@@ -32,6 +32,10 @@ Every recipe runs inside `gsap.matchMedia()`, is revert-safe, and has a `prefers
 
 Frame budgets are measured in headless Chrome at 4× CPU throttle (roughly a mid-range phone), one scripted scroll pass, median of 3 runs. Dropped = a frame interval over 25 ms. Re-run with `npm run measure` (needs Chrome; set `CHROME_PATH` if it isn't in the default macOS location).
 
+## Contributing
+
+New recipes, fixes and better measurements are welcome. See [CONTRIBUTING](https://github.com/adamsmith393/.github/blob/main/CONTRIBUTING.md), or start with a [good first issue](https://github.com/adamsmith393/scrolltrigger-recipes/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+
 ## License
 
 MIT © Adam Smith. See [LICENSE](LICENSE). Use the recipes in client work freely.
