@@ -42,7 +42,10 @@ function loadAll(): Promise<void> {
       if (i % 6 === 0) await new Promise((r) => setTimeout(r, 0));
     }
     draw(current, true); // a frame we were waiting on may now exist
-  })();
+  })().catch((err: unknown) => {
+    loaded = undefined; // let a later call retry instead of caching the failure
+    console.error('[05 image-sequence] frame loading failed', err);
+  });
   return loaded;
 }
 
@@ -81,49 +84,8 @@ function draw(index: number, force = false) {
 
 new ResizeObserver(fit).observe(canvas);
 
-// ---- Motion ---------------------------------------------------------------------------------
-const mm = gsap.matchMedia();
-
-mm.add(
-  {
-    motion: '(prefers-reduced-motion: no-preference)',
-    reduce: '(prefers-reduced-motion: reduce)',
-  },
-  (mq) => {
-    // Reduced motion: one static frame, no pin, no scrub.
-    if (mq.conditions?.reduce) {
-      current = STATIC_FRAME;
-      void loadAll().then(() => draw(current, true));
-      return;
-    }
-
-    current = 0;
-    void loadAll();
-    const playhead = { frame: 0 };
-    gsap.to(playhead, {
-      frame: FRAME_COUNT - 1,
-      snap: 'frame', // whole frames only
-      ease: 'none',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: '+=300%',
-        pin: true,
-        scrub: 0.4,
-      },
-      onUpdate: () => {
-        current = playhead.frame;
-        draw(current);
-      },
-    });
-
-    return () => {
-      current = 0;
-      draw(0, true);
-    };
-  },
-);
-
+// Declared before the motion code on purpose: mm.add() runs immediately and starts loading frames,
+// and these consts must exist by then (a const used before its line throws).
 // ---- Procedural stand-in: four slabs turning at different phases, drawn with 2D canvas -------
 type V3 = [number, number, number];
 const SLABS = [
@@ -189,3 +151,46 @@ function drawObject(t: number): HTMLCanvasElement {
   });
   return c;
 }
+
+// ---- Motion ---------------------------------------------------------------------------------
+const mm = gsap.matchMedia();
+
+mm.add(
+  {
+    motion: '(prefers-reduced-motion: no-preference)',
+    reduce: '(prefers-reduced-motion: reduce)',
+  },
+  (mq) => {
+    // Reduced motion: one static frame, no pin, no scrub.
+    if (mq.conditions?.reduce) {
+      current = STATIC_FRAME;
+      void loadAll().then(() => draw(current, true));
+      return;
+    }
+
+    current = 0;
+    void loadAll();
+    const playhead = { frame: 0 };
+    gsap.to(playhead, {
+      frame: FRAME_COUNT - 1,
+      snap: 'frame', // whole frames only
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: '+=300%',
+        pin: true,
+        scrub: 0.4,
+      },
+      onUpdate: () => {
+        current = playhead.frame;
+        draw(current);
+      },
+    });
+
+    return () => {
+      current = 0;
+      draw(0, true);
+    };
+  },
+);

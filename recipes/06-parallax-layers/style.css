@@ -1,26 +1,34 @@
 .scene { position: relative; height: 110vh; overflow: hidden; background: #e2d8c3; }
 
-/* Each layer is taller than the scene (20% extra top and bottom) so moving it never exposes an edge. */
-.layer { position: absolute; inset: -20% 0; }
-.layer svg { position: absolute; left: 0; bottom: 0; width: 100%; display: block; }
+/* Each layer is taller than the scene (40% extra top and bottom) so moving it never exposes an edge.
+   Positions below are % of the 1.8x-tall layer, chosen to keep the original composition. */
+.layer { position: absolute; inset: -40% 0; }
+.layer svg { position: absolute; left: 0; bottom: 11.1%; width: 100%; display: block; }
+/* Solid fill under each hill, so the hill never lifts off its base however far it travels. */
+.layer--far::after, .layer--mid::after, .layer--near::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 11.6%;
+}
 
 .sun {
   position: absolute;
-  top: 30%;
+  top: 34.4%;
   left: 62%;
   width: clamp(8rem, 22vw, 18rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--accent);
 }
-.layer--far svg { height: 45%; fill: color-mix(in srgb, var(--ink) 30%, #e2d8c3); }
-.layer--mid svg { height: 36%; fill: color-mix(in srgb, var(--ink) 62%, #e2d8c3); }
-.layer--near svg { height: 24%; fill: var(--ink); }
+.layer--far svg { height: 35%; fill: color-mix(in srgb, var(--ink) 30%, #e2d8c3); }
+.layer--mid svg { height: 28%; fill: color-mix(in srgb, var(--ink) 62%, #e2d8c3); }
+.layer--near svg { height: 18.7%; fill: var(--ink); }
+.layer--far::after { background: color-mix(in srgb, var(--ink) 30%, #e2d8c3); }
+.layer--mid::after { background: color-mix(in srgb, var(--ink) 62%, #e2d8c3); }
+.layer--near::after { background: var(--ink); }
 
 .layer--type { display: flex; align-items: flex-start; padding: 0 var(--space); }
 .layer--type h2 {
   margin: 0;
-  padding-top: 38%;
+  padding-top: calc(38% + 22vh); /* +20% of the 110vh scene, the extra overscan above */
   font-size: var(--step-4);
   line-height: 0.98;
   letter-spacing: -0.04em;

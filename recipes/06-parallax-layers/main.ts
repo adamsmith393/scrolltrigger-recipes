@@ -6,9 +6,9 @@ gsap.registerPlugin(ScrollTrigger);
 const scene = document.querySelector<HTMLElement>('.scene')!;
 const layers = gsap.utils.toArray<HTMLElement>('.layer', scene);
 
-// Max travel in % of the layer's own height, at depth 1. Layers overscan by 20% each side (see style.css),
-// so this must stay under that overscan once depth and the 1.4x layer height are factored in.
-const TRAVEL = 12;
+// Max travel in % of the layer's own height, at depth 1. Layers overscan by 40% of the scene each side
+// (see style.css) and are 1.8x the scene's height, so 22% x 1.8 = 39.6% of the scene: just inside.
+const TRAVEL = 22;
 
 const mm = gsap.matchMedia();
 

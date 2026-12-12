@@ -40,6 +40,8 @@ TBD (measured by Adam: Chrome DevTools Performance, 4× CPU throttle, one full s
 
 ## Gotchas
 
+- **Declare everything the loader needs before `mm.add()`.** The matchMedia callback runs immediately, so the first frame is requested while the module is still evaluating. A `const` further down the file isn't initialised yet and throws, and inside an async loader that error is silent: a blank canvas and no message. Keep the frame data above the motion code, and never leave a loader's promise without a `.catch()`.
+
 - **Preload in two stages.** Load and draw frame 0 first so the canvas is never empty, then fetch the rest. Until a frame arrives, `draw()` falls back to the nearest earlier frame that has loaded, so fast scrolling never shows a hole.
 - **Call `img.decode()` before the first draw.** Without it the browser decodes the JPEG or WebP on the main thread the first time you draw it, which is a dropped frame per image. `decode()` does it ahead of time. For a large sequence, `createImageBitmap(blob)` does the same off the main thread.
 - **Memory is the real limit.** Decoded frames cost width x height x 4 bytes each. 90 frames at 1600x900 is about 520 MB. Cap the frame size (around 1200 px on the long side is plenty), use fewer frames on small screens, and don't keep frames you can't reach.
