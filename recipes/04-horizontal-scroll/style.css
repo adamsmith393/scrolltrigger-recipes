@@ -1,0 +1,35 @@
+/* Default (and reduced-motion) layout: a plain vertical stack of panels. */
+.panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 60vh;
+  padding: var(--space);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 1px solid var(--ink);
+}
+.panel__num {
+  position: absolute;
+  right: var(--space);
+  top: 0;
+  font-size: clamp(8rem, 30vw, 22rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted);
+}
+.panel__title { position: relative; margin: 0 0 0.75rem; font-size: var(--step-3); line-height: 1; letter-spacing: -0.04em; }
+.panel p { position: relative; margin: 0; max-width: 26rem; font-size: var(--step-1); }
+
+/* Only applied when the motion branch runs. */
+.hscroll.is-horizontal { height: 100vh; overflow: hidden; }
+.hscroll.is-horizontal .hscroll__track { display: flex; width: max-content; height: 100%; }
+.hscroll.is-horizontal .panel {
+  flex: none;
+  width: 80vw;
+  min-height: 0;
+  height: 100%;
+  border-top: 0;
+  border-left: 1px solid var(--ink);
+}
+.hscroll.is-horizontal .panel__num { will-change: transform; }
