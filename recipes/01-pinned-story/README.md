@@ -32,6 +32,8 @@ The `reduce` branch returns early: no pin, no scrub. The steps render as a norma
 TBD (measured by Adam: Chrome DevTools Performance, 4× CPU throttle, one full scroll pass; % frames over 16.7 ms and longest frame).
 
 ## Gotchas
+
+- **Two `fromTo()`s on one element in a timeline.** Every middle step fades in, then out. `fromTo()` applies its start values the moment it's created (`immediateRender: true`), so the later fade-out would write `opacity: 1` onto steps that should be hidden at rest, and they'd overlap step 1. Set `immediateRender: false` on the second tween.
 - One timeline owns the pin and every tween. Several ScrollTriggers fighting over one pinned element drift out of sync.
 - The last step never fades out, and the timeline ends with a short hold, so the unpin lands on a finished state with no jump.
 - Keep `pinSpacing` on (the default). Turning it off makes the next section slide under the pin.

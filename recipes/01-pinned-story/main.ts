@@ -35,7 +35,9 @@ mm.add(
     steps.forEach((step, i) => {
       if (i === 0) return; // first step is visible at rest
       const t = i * 1.5;
-      tl.fromTo(steps[i - 1]!, { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.5 }, t)
+      // immediateRender: false. A fromTo in a timeline writes its start state at creation, so without
+      // this the outgoing tween would set opacity:1 on every middle step before the user scrolls.
+      tl.fromTo(steps[i - 1]!, { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.5, immediateRender: false }, t)
         .fromTo(step, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, t);
     });
 
