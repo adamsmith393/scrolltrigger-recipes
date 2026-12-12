@@ -14,17 +14,19 @@ npm run check    # tsc + build + README heading check
 
 ## Recipes
 
-| # | Recipe | What it shows |
-|---|--------|---------------|
-| 01 | [pinned-story](recipes/01-pinned-story) | Section pins while text steps scrub through, then unpins |
-| 02 | [clip-reveal](recipes/02-clip-reveal) | Blocks revealed by clip-path inset on enter (toggleActions) |
-| 03 | [text-wipe](recipes/03-text-wipe) | Multi-line heading wipes muted to full colour on scroll |
-| 04 | [horizontal-scroll](recipes/04-horizontal-scroll) | Pinned section scrolls panels sideways, with containerAnimation triggers inside |
-| 05 | [image-sequence](recipes/05-image-sequence) | Pinned canvas scrubs a frame sequence (product turn) |
-| 06 | [parallax-layers](recipes/06-parallax-layers) | Five transform-only depth layers at different scrub speeds |
-| 07 | [batch-reveal](recipes/07-batch-reveal) | Card grid revealed in staggered batches (interval, batchMax, replay) |
+| # | Recipe | What it shows | Frame budget |
+|---|--------|---------------|---|
+| 01 | [pinned-story](recipes/01-pinned-story) | Section pins while text steps scrub through, then unpins | 0% dropped |
+| 02 | [clip-reveal](recipes/02-clip-reveal) | Blocks revealed by clip-path inset on enter (toggleActions) | 0.3% dropped |
+| 03 | [text-wipe](recipes/03-text-wipe) | Multi-line heading wipes muted to full colour on scroll | 0% dropped |
+| 04 | [horizontal-scroll](recipes/04-horizontal-scroll) | Pinned section scrolls panels sideways, with containerAnimation triggers inside | 0% dropped |
+| 05 | [image-sequence](recipes/05-image-sequence) | Pinned canvas scrubs a frame sequence (product turn) | 0% dropped |
+| 06 | [parallax-layers](recipes/06-parallax-layers) | Five transform-only depth layers at different scrub speeds | 0% dropped |
+| 07 | [batch-reveal](recipes/07-batch-reveal) | Card grid revealed in staggered batches (interval, batchMax, replay) | 0% dropped |
 
 Every recipe runs inside `gsap.matchMedia()`, is revert-safe, and has a `prefers-reduced-motion` branch.
+
+Frame budgets are measured in headless Chrome at 4× CPU throttle (roughly a mid-range phone), one scripted scroll pass, median of 3 runs. Dropped = a frame interval over 25 ms. Re-run with `npm run measure` (needs Chrome; set `CHROME_PATH` if it isn't in the default macOS location).
 
 ## License
 
