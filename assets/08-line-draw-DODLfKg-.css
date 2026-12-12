@@ -1,0 +1,1 @@
+.stage{min-height:100vh;padding:var(--space);place-items:center;display:grid}.drawing{width:min(92vw,64rem);height:auto;color:var(--accent);overflow:visible}
