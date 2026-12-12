@@ -1,6 +1,6 @@
 # scrolltrigger-recipes
 
-![Recipe 04, horizontal scroll: vertical scroll drives a row of panels sideways, each heading rising in as its panel arrives](docs/horizontal-scroll.gif)
+![A tour of the recipes at 2× speed: the index, horizontal scroll, parallax layers, batch reveal, text wipe, pinned story and clip reveal](docs/tour.gif)
 
 ScrollTrigger patterns agencies actually ship. Each recipe is a small, self-contained page you can read in 30 seconds, with a reduced-motion fallback and a measured frame budget.
 
