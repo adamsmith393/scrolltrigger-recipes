@@ -25,3 +25,9 @@ npm run check    # tsc + build + README heading check
 | 07 | [batch-reveal](recipes/07-batch-reveal) | Card grid revealed in staggered batches (interval, batchMax, replay) |
 
 Every recipe runs inside `gsap.matchMedia()`, is revert-safe, and has a `prefers-reduced-motion` branch.
+
+## License
+
+MIT © Adam Smith. See [LICENSE](LICENSE). Use the recipes in client work freely.
+
+GSAP is a dependency, installed from npm under [its own license](https://gsap.com/standard-license/) (free, including ScrollTrigger). It isn't covered by this repo's MIT license.
