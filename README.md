@@ -4,6 +4,8 @@
 
 ScrollTrigger patterns agencies actually ship. Each recipe is a small, self-contained page you can read in 30 seconds, with a reduced-motion fallback and a measured frame budget.
 
+**[Live demo →](https://adamsmith393.github.io/scrolltrigger-recipes/)**
+
 Stack: Vite (multi-page), TypeScript strict, `gsap` (ScrollTrigger). No UI framework.
 
 ## Run it
