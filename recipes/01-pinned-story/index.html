@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>01 Pinned story · ScrollTrigger recipes</title>
+  <link rel="stylesheet" href="../../shared/base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <span><span class="num">01</span>Pinned story</span>
+    <a href="../../index.html">&larr; Index</a>
+  </header>
+  <p class="caption"><strong>Watch:</strong> the panel pins and each step hands over to the next as you scroll. The last step holds, then the page continues with no jump.</p>
+  <div class="runway">Scroll</div>
+
+  <section class="story" aria-label="Our process">
+    <div class="story__stage">
+      <p class="story__kicker">Our process</p>
+      <ol class="story__steps">
+        <li class="step"><h2>Listen first.</h2><p>We start with the problem, not the pitch deck.</p></li>
+        <li class="step"><h2>Sketch fast.</h2><p>Rough ideas on paper before anything touches a screen.</p></li>
+        <li class="step"><h2>Build for real.</h2><p>Production code from day one, so nothing gets rewritten.</p></li>
+        <li class="step"><h2>Ship and tune.</h2><p>Measure it in the wild, then sharpen what matters.</p></li>
+      </ol>
+      <div class="story__bar" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="runway">The page carries on</div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
