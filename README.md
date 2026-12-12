@@ -1,5 +1,7 @@
 # scrolltrigger-recipes
 
+![Recipe 04, horizontal scroll: vertical scroll drives a row of panels sideways, each heading rising in as its panel arrives](docs/horizontal-scroll.gif)
+
 ScrollTrigger patterns agencies actually ship. Each recipe is a small, self-contained page you can read in 30 seconds, with a reduced-motion fallback and a measured frame budget.
 
 Stack: Vite (multi-page), TypeScript strict, `gsap` (ScrollTrigger). No UI framework.
