@@ -3,9 +3,40 @@
 // at a constant 12 px per animation frame. Records requestAnimationFrame intervals during the pass.
 // "Dropped" = an interval over 25 ms, i.e. a missed 60 Hz vsync. 3 runs per recipe, median reported.
 // Usage: npm run measure [-- 01-pinned-story 02-clip-reveal ...]  (builds first; serves dist/ itself)
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 import { preview } from 'vite';
+
+const CHROME_CANDIDATES = {
+  darwin: [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  ],
+  linux: [
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/snap/bin/chromium',
+    '/opt/google/chrome/chrome',
+  ],
+  win32: [
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    ...(process.env.LOCALAPPDATA ? [`${process.env.LOCALAPPDATA}\\Google\\Chrome\\Application\\chrome.exe`] : []),
+  ],
+};
+
+const findChrome = () => {
+  const found = (CHROME_CANDIDATES[process.platform] ?? []).find((path) => existsSync(path));
+  return found ?? process.env.CHROME_PATH;
+};
+
+const executablePath = findChrome();
+if (!executablePath) {
+  console.error('Chrome not found. Install Chrome or Chromium, or set CHROME_PATH to its executable.');
+  process.exit(1);
+}
 
 const RUNS = 3;
 const server = await preview({ preview: { port: 5193, strictPort: true } });
@@ -15,7 +46,7 @@ const RECIPES = process.argv.slice(2).length
   : readdirSync('recipes', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
 
 const browser = await puppeteer.launch({
-  executablePath: process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  executablePath,
   headless: true,
   args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'],
 });

@@ -30,7 +30,7 @@ npm run check    # tsc + build + README heading check
 
 Every recipe runs inside `gsap.matchMedia()`, is revert-safe, and has a `prefers-reduced-motion` branch.
 
-Frame budgets are measured in headless Chrome at 4× CPU throttle (roughly a mid-range phone), one scripted scroll pass, median of 3 runs. Dropped = a frame interval over 25 ms. Re-run with `npm run measure` (needs Chrome; set `CHROME_PATH` if it isn't in the default macOS location).
+Frame budgets are measured in headless Chrome at 4× CPU throttle (roughly a mid-range phone), one scripted scroll pass, median of 3 runs. Dropped = a frame interval over 25 ms. Re-run with `npm run measure` (needs Chrome; the script checks the usual macOS, Linux and Windows install locations, or set `CHROME_PATH` to point at it).
 
 ## Contributing
 
