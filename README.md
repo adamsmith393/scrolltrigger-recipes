@@ -1,6 +1,6 @@
 # scrolltrigger-recipes
 
-![A tour of the recipes at 2× speed: the index, horizontal scroll, parallax layers, batch reveal, text wipe, pinned story and clip reveal](docs/tour.gif)
+<a href="https://adamsmith393.github.io/scrolltrigger-recipes/"><img src="docs/clip.gif" alt="Five of the recipes scrolling: image sequence, horizontal scroll, parallax layers, batch reveal and text wipe" width="480"></a>
 
 ScrollTrigger patterns agencies actually ship. Each recipe is a small, self-contained page you can read in 30 seconds, with a reduced-motion fallback and a measured frame budget.
 
