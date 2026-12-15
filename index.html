@@ -13,7 +13,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="627" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" crossorigin href="./assets/main-jrDWsacx.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-CSYbmDPE.css">
   <link rel="stylesheet" crossorigin href="./assets/base-Yygp28W4.css">
 </head>
 <body>
@@ -21,7 +21,9 @@
   <main class="index">
     <h1>Scroll patterns agencies actually ship.</h1>
     <p class="lede">Small, self-contained pages. Each one reads in 30 seconds and respects reduced motion.</p>
-    <ol class="recipes">
+    <div class="with-clip">
+    <video class="clip" src="./clip.mp4" poster="./clip-poster.jpg" width="720" height="900" muted loop playsinline controls preload="none" aria-label="Five of the recipes scrolling: image sequence, horizontal scroll, parallax layers, batch reveal and text wipe. No sound."></video>
+    <ol class="recipes list">
       <li><a href="./recipes/01-pinned-story/index.html"><span class="n">01</span><span class="t">Pinned story</span><span class="d">A section pins while text steps scrub through, then unpins.</span></a></li>
       <li><a href="./recipes/02-clip-reveal/index.html"><span class="n">02</span><span class="t">Clip reveal</span><span class="d">Blocks revealed by a clip-path inset as they enter the viewport.</span></a></li>
       <li><a href="./recipes/03-text-wipe/index.html"><span class="n">03</span><span class="t">Text wipe</span><span class="d">A multi-line heading wipes from muted to full colour as you scroll.</span></a></li>
@@ -31,6 +33,11 @@
       <li><a href="./recipes/07-batch-reveal/index.html"><span class="n">07</span><span class="t">Batch reveal</span><span class="d">A card grid revealed in staggered rows with ScrollTrigger.batch().</span></a></li>
       <li><a href="./recipes/08-line-draw/index.html"><span class="n">08</span><span class="t">Line draw</span><span class="d">An SVG path draws itself in step with scroll, no paid plugins.</span></a></li>
     </ol>
+    </div>
   </main>
+  <script>
+    // Plays by itself only when motion is welcome; otherwise it waits on the poster with its controls.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.clip').play().catch(() => {});
+  </script>
 </body>
 </html>
