@@ -1,6 +1,6 @@
 {
   "name": "scrolltrigger-recipes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ScrollTrigger patterns agencies actually ship, with demos, reduced-motion fallbacks and frame budgets.",
   "license": "MIT",
   "author": "Adam Smith (https://github.com/adamsmith393)",
